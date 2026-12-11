@@ -1,10 +1,14 @@
+import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
-import '../components/components.dart';
+import '../screens/candidates/candidates_screen.dart';
+import '../screens/glossary/glossary_screen.dart';
 import '../screens/home/home_screen.dart';
+import '../screens/listing/listing_detail_screen.dart';
+import '../screens/questions/questions_screen.dart';
+import '../screens/search/search_screen.dart';
 import '../screens/shell/app_shell.dart';
-import '../screens/shell/pending_screen.dart';
-import '../strings/ko.dart';
+import '../tokens/tokens.dart';
 import 'routes.dart';
 
 /// 화면 이동 규칙. Figma 프로토타입 연결을 옮긴 거예요 (Specs 1. 화면과 이동).
@@ -22,15 +26,11 @@ GoRouter buildRouter({String initialLocation = Routes.home}) {
                 path: Routes.home,
                 builder: (context, state) => const HomeScreen(),
                 routes: [
-                  GoRoute(
-                    path: 'search',
-                    builder: (context, state) =>
-                        const PendingScreen(title: Ko.tabListings),
-                  ),
+                  GoRoute(path: 'search', pageBuilder: (context, state) => _page(state, const SearchScreen())),
                   GoRoute(
                     path: 'listing/:id',
-                    builder: (context, state) =>
-                        const PendingScreen(title: Ko.listingDetailTitle),
+                    pageBuilder: (context, state) =>
+                        _page(state, ListingDetailScreen(listingId: state.pathParameters['id']!)),
                   ),
                 ],
               ),
@@ -41,16 +41,9 @@ GoRouter buildRouter({String initialLocation = Routes.home}) {
             routes: [
               GoRoute(
                 path: Routes.candidates,
-                builder: (context, state) => const PendingScreen(
-                  title: Ko.tabCandidates,
-                  type: TopBarType.root,
-                ),
+                builder: (context, state) => const CandidatesScreen(),
                 routes: [
-                  GoRoute(
-                    path: 'compare',
-                    builder: (context, state) =>
-                        const PendingScreen(title: Ko.quickCompare),
-                  ),
+                  GoRoute(path: 'compare', pageBuilder: (context, state) => _page(state, const CompareScreen())),
                 ],
               ),
             ],
@@ -60,27 +53,36 @@ GoRouter buildRouter({String initialLocation = Routes.home}) {
             routes: [
               GoRoute(
                 path: Routes.questions,
-                builder: (context, state) => const PendingScreen(
-                  title: Ko.tabQuestions,
-                  type: TopBarType.root,
-                ),
+                builder: (context, state) => const QuestionsScreen(),
+                routes: [
+                  GoRoute(path: 'visit', pageBuilder: (context, state) => _page(state, const VisitModeScreen())),
+                ],
               ),
             ],
           ),
           // 4 용어 사전
           StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: Routes.glossary,
-                builder: (context, state) => const PendingScreen(
-                  title: Ko.tabGlossary,
-                  type: TopBarType.root,
-                ),
-              ),
-            ],
+            routes: [GoRoute(path: Routes.glossary, builder: (context, state) => const GlossaryScreen())],
           ),
         ],
       ),
     ],
+  );
+}
+
+/// 화면 전환은 200ms (Specs 5. 움직임과 고정되는 것).
+CustomTransitionPage<void> _page(GoRouterState state, Widget child) {
+  return CustomTransitionPage<void>(
+    key: state.pageKey,
+    child: child,
+    transitionDuration: JippickMotion.motionDurationBase,
+    reverseTransitionDuration: JippickMotion.motionDurationBase,
+    transitionsBuilder: (context, animation, _, child) => SlideTransition(
+      position: Tween(
+        begin: const Offset(1, 0),
+        end: Offset.zero,
+      ).animate(CurvedAnimation(parent: animation, curve: JippickMotion.motionEasingStandard)),
+      child: child,
+    ),
   );
 }

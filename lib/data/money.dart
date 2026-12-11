@@ -9,10 +9,7 @@ String formatWon(int won) {
   final man = (won % 100000000) ~/ 10000;
   final rest = won % 10000;
 
-  final parts = <String>[
-    if (eok > 0) '${_comma(eok)}억',
-    if (man > 0) '${_comma(man)}만',
-  ];
+  final parts = <String>[if (eok > 0) '${_comma(eok)}억', if (man > 0) '${_comma(man)}만'];
   if (rest > 0 || parts.isEmpty) {
     return [...parts, '${_comma(rest)}원'].join(nbsp);
   }

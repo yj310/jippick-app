@@ -8,5 +8,7 @@ abstract final class Routes {
   static const compare = '/candidates/compare';
 
   static const questions = '/questions';
+  static const visitMode = '/questions/visit';
+
   static const glossary = '/glossary';
 }

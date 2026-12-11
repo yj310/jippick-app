@@ -2,7 +2,12 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'app/app.dart';
+import 'data/providers.dart';
+import 'data/user_data_store.dart';
 
-void main() {
-  runApp(const ProviderScope(child: JippickApp()));
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  // 담은 질문, 메모, 물어봤는지, 방문 후보를 기기에서 읽어 와요.
+  final store = await PrefsUserDataStore.load();
+  runApp(ProviderScope(overrides: [userDataStoreProvider.overrideWithValue(store)], child: const JippickApp()));
 }

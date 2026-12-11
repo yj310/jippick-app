@@ -17,8 +17,7 @@ class AppShell extends StatelessWidget {
         TabBar(
           active: navigationShell.currentIndex + 1,
           // 탭 바는 어느 화면에서나 그 탭의 첫 화면으로 가요.
-          onSelect: (tab) =>
-              navigationShell.goBranch(tab - 1, initialLocation: true),
+          onSelect: (tab) => navigationShell.goBranch(tab - 1, initialLocation: true),
         ),
       ],
     );
