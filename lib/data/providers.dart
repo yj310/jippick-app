@@ -26,21 +26,35 @@ final glossaryRepositoryProvider = Provider<GlossaryRepository>((ref) {
   return SampleGlossaryRepository(simulation: ref.watch(dataSimulationProvider));
 });
 
-final homeFeedProvider = FutureProvider<HomeFeed>((ref) => ref.watch(listingRepositoryProvider).fetchHome());
+/// 실패하면 스스로 다시 부르지 않아요. 오류 화면의 "다시 시도"로 사용자가 다시 불러요.
+Duration? _noRetry(int retryCount, Object error) => null;
 
-final listingsProvider = FutureProvider<List<Listing>>((ref) => ref.watch(listingRepositoryProvider).fetchListings());
+final homeFeedProvider = FutureProvider<HomeFeed>(
+  (ref) => ref.watch(listingRepositoryProvider).fetchHome(),
+  retry: _noRetry,
+);
+
+final listingsProvider = FutureProvider<List<Listing>>(
+  (ref) => ref.watch(listingRepositoryProvider).fetchListings(),
+  retry: _noRetry,
+);
 
 final listingProvider = FutureProvider.family<Listing, String>(
   (ref, id) => ref.watch(listingRepositoryProvider).fetchListing(id),
+  retry: _noRetry,
 );
 
 typedef SearchQuery = ({String query, DealType? dealType});
 
 final searchProvider = FutureProvider.family<List<Listing>, SearchQuery>(
   (ref, q) => ref.watch(listingRepositoryProvider).search(query: q.query, dealType: q.dealType),
+  retry: _noRetry,
 );
 
-final termsProvider = FutureProvider<List<Term>>((ref) => ref.watch(glossaryRepositoryProvider).fetchTerms());
+final termsProvider = FutureProvider<List<Term>>(
+  (ref) => ref.watch(glossaryRepositoryProvider).fetchTerms(),
+  retry: _noRetry,
+);
 
 /// 기기 저장소. `main`에서 읽어 둔 것으로 바꿔 끼워요.
 final userDataStoreProvider = Provider<UserDataStore>((ref) => MemoryUserDataStore());

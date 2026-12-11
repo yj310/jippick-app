@@ -34,7 +34,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final saved = ref.watch(savedListingsProvider);
 
     ref.listen(homeFeedProvider, (_, next) {
-      if (next.hasError && !next.isLoading) {
+      // 홈이 맨 위에 보일 때만 알려요.
+      if (next.hasError && !next.isLoading && (ModalRoute.of(context)?.isCurrent ?? true)) {
         ref.read(toastProvider.notifier).show(Ko.toastDisconnected, kind: ToastKind.danger);
       }
     });

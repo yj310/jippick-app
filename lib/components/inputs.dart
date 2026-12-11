@@ -217,8 +217,10 @@ class _SearchFieldState extends State<SearchField> {
                   widget.onChanged?.call('');
                 },
                 semanticLabel: widget.clearLabel,
-                builder: (context, pressed) => SizedBox.square(
-                  dimension: JippickSize.touchTargetMin,
+                // 테두리가 생겨도 필드 높이가 44를 넘지 않게, 보이는 높이는 40이에요.
+                builder: (context, pressed) => SizedBox(
+                  width: JippickSize.touchTargetMin,
+                  height: JippickSize.space40,
                   child: Center(
                     child: Container(
                       width: JippickSize.space20,

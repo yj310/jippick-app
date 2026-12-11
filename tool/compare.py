@@ -1,31 +1,43 @@
-"""Figma 화면과 Flutter 골든을 나란히 붙이고 차이를 그려요.
+"""Figma 화면과 Flutter 골든을 화면마다 나란히 붙여요.
 
-  python3 tool/compare.py docs/compare/home_375_figma.png docs/compare/home_375_flutter.png docs/compare/home_375.png
+  python3 tool/compare.py            # docs/compare/<화면>.png 와 sheet_*.png 를 만들어요
+
+왼쪽이 Figma(docs/compare/figma), 오른쪽이 Flutter(test/goldens)예요.
+Figma 쪽은 Pretendard가 없는 환경에서 그려져 글자 폭이 조금 넓어요.
 """
-import sys
-from PIL import Image, ImageChops, ImageDraw, ImageFont
+import glob
+import os
 
-figma, flutter, out = sys.argv[1:4]
-a = Image.open(figma).convert("RGB")
-b = Image.open(flutter).convert("RGB")
-if a.size != b.size:
-    a = a.resize(b.size, Image.LANCZOS)
-w, h = b.size
-diff = ImageChops.difference(a, b).convert("L").point(lambda v: 255 if v > 40 else 0)
-overlay = Image.blend(b, Image.new("RGB", b.size, "white"), 0.75)
-overlay.paste(Image.new("RGB", b.size, (220, 0, 120)), mask=diff)
+from PIL import Image, ImageDraw, ImageFont
 
-pad, head = 40, 80
-sheet = Image.new("RGB", (w * 3 + pad * 4, h + head + pad), (233, 235, 240))
-draw = ImageDraw.Draw(sheet)
-try:
-    font = ImageFont.truetype("assets/fonts/Pretendard-Bold.otf", 32)
-except OSError:
-    font = ImageFont.load_default()
-for i, (label, img) in enumerate([("Figma", a), ("Flutter", b), ("차이", overlay)]):
-    x = pad + i * (w + pad)
-    draw.text((x, 24), label, fill=(22, 22, 22), font=font)
-    sheet.paste(img, (x, head))
-sheet.save(out)
-changed = sum(1 for v in diff.getdata() if v) / (w * h)
-print(f"{out}: {changed:.2%} 픽셀이 달라요")
+FIGMA, GOLDEN, OUT = "docs/compare/figma", "test/goldens", "docs/compare"
+W, H, PAD, HEAD = 375, 812, 16, 36
+font = ImageFont.truetype("assets/fonts/Pretendard-Bold.otf", 16)
+
+pairs = []
+for path in sorted(glob.glob(f"{FIGMA}/*.png")):
+    name = os.path.basename(path)
+    golden = f"{GOLDEN}/{name}"
+    if not os.path.exists(golden):
+        continue
+    a = Image.open(path).convert("RGB").resize((W, H), Image.LANCZOS)
+    b = Image.open(golden).convert("RGB").resize((W, H), Image.LANCZOS)
+    pair = Image.new("RGB", (W * 2 + PAD * 3, H + HEAD + PAD), (233, 235, 240))
+    d = ImageDraw.Draw(pair)
+    d.text((PAD, 8), f"{name[:-4]} · Figma", fill=(22, 22, 22), font=font)
+    d.text((PAD * 2 + W, 8), "Flutter", fill=(22, 22, 22), font=font)
+    pair.paste(a, (PAD, HEAD))
+    pair.paste(b, (PAD * 2 + W, HEAD))
+    pair.save(f"{OUT}/{name}")
+    pairs.append(pair)
+
+PER = 3
+for i in range(0, len(pairs), PER):
+    chunk = pairs[i : i + PER]
+    sheet = Image.new("RGB", (sum(p.width for p in chunk), chunk[0].height), (233, 235, 240))
+    x = 0
+    for p in chunk:
+        sheet.paste(p, (x, 0))
+        x += p.width
+    sheet.save(f"{OUT}/sheet_{i // PER + 1:02d}.png")
+print(f"{len(pairs)}쌍, sheet {-(-len(pairs) // PER)}장")

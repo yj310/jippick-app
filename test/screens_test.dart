@@ -37,7 +37,14 @@ final _scenes = <_Scene>[
   const _Scene('01_home', '/'),
   _Scene('09_home_loading', '/', overrides: () => [withSimulation(delay: _slow)], settle: false),
   _Scene('10_home_error', '/', overrides: () => [withSimulation(fail: true)]),
-  const _Scene('13_search', '/search'),
+  _Scene(
+    '13_search',
+    '/search',
+    act: (t) async {
+      await t.enterText(find.byType(EditableText), '상도동');
+      await t.pumpAndSettle();
+    },
+  ),
   _Scene(
     '29_search_empty',
     '/search',

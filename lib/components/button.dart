@@ -45,74 +45,73 @@ class Button extends StatelessWidget {
     final disabled = onTap == null && !loading;
     final large = size == ButtonSize.large;
 
-    return Pressable(
-      onTap: loading ? null : onTap,
-      builder: (context, pressed) {
-        final (Color? bg, Color? border, Color fg) = switch (type) {
-          ButtonType.primary => (
-            disabled ? colors.bgDisabled : (pressed ? colors.bgBrandPressed : colors.bgBrand),
-            null,
-            disabled ? colors.textDisabled : colors.textOnBrand,
-          ),
-          ButtonType.secondary => (
-            disabled ? colors.bgDisabled : (pressed ? colors.bgInversePressed : colors.bgInverse),
-            null,
-            disabled ? colors.textDisabled : colors.textInverse,
-          ),
-          ButtonType.outline => (
-            pressed ? colors.bgSubtle : colors.bgElevated,
-            disabled ? colors.borderSubtle : colors.borderDefault,
-            disabled ? colors.textDisabled : colors.textPrimary,
-          ),
-          ButtonType.text => (
-            pressed ? colors.bgSubtle : null,
-            null,
-            disabled ? colors.textDisabled : colors.textPrimary,
-          ),
-          ButtonType.danger => (
-            pressed ? colors.bgDanger : colors.bgElevated,
-            disabled ? colors.borderSubtle : colors.borderDanger,
-            disabled ? colors.textDisabled : colors.textDanger,
-          ),
-        };
-        final iconSize = large ? JippickSize.iconSize20 : JippickSize.iconSize16;
+    // Medium은 보이는 높이 40, 탭 영역(Tap area)은 44예요.
+    return TapArea(
+      minExtent: JippickSize.touchTargetMin,
+      child: Pressable(
+        onTap: loading ? null : onTap,
+        builder: (context, pressed) {
+          final (Color? bg, Color? border, Color fg) = switch (type) {
+            ButtonType.primary => (
+              disabled ? colors.bgDisabled : (pressed ? colors.bgBrandPressed : colors.bgBrand),
+              null,
+              disabled ? colors.textDisabled : colors.textOnBrand,
+            ),
+            ButtonType.secondary => (
+              disabled ? colors.bgDisabled : (pressed ? colors.bgInversePressed : colors.bgInverse),
+              null,
+              disabled ? colors.textDisabled : colors.textInverse,
+            ),
+            ButtonType.outline => (
+              pressed ? colors.bgSubtle : colors.bgElevated,
+              disabled ? colors.borderSubtle : colors.borderDefault,
+              disabled ? colors.textDisabled : colors.textPrimary,
+            ),
+            ButtonType.text => (
+              pressed ? colors.bgSubtle : null,
+              null,
+              disabled ? colors.textDisabled : colors.textPrimary,
+            ),
+            ButtonType.danger => (
+              pressed ? colors.bgDanger : colors.bgElevated,
+              disabled ? colors.borderSubtle : colors.borderDanger,
+              disabled ? colors.textDisabled : colors.textDanger,
+            ),
+          };
+          final iconSize = large ? JippickSize.iconSize20 : JippickSize.iconSize16;
 
-        final visible = AnimatedContainer(
-          duration: JippickMotion.motionDurationFast,
-          constraints: BoxConstraints(minHeight: large ? _heightLarge : _heightMedium),
-          padding: EdgeInsets.symmetric(horizontal: large ? JippickSize.space20 : JippickSize.space16),
-          decoration: BoxDecoration(
-            color: bg,
-            borderRadius: BorderRadius.circular(JippickSize.radiusMd),
-            border: border == null ? null : Border.all(color: border, width: JippickSize.borderWidth1),
-          ),
-          child: Row(
-            mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              if (loading) ...[
-                _Spinner(size: iconSize, color: fg),
-                const SizedBox(width: JippickSize.space6),
-              ] else if (icon != null) ...[
-                LineIcon(icon!, size: iconSize, color: fg),
-                const SizedBox(width: JippickSize.space6),
-              ],
-              Flexible(
-                child: Text(
-                  label,
-                  textAlign: TextAlign.center,
-                  style: (large ? JippickText.labelL : JippickText.labelM).copyWith(color: fg),
+          return AnimatedContainer(
+            duration: JippickMotion.motionDurationFast,
+            constraints: BoxConstraints(minHeight: large ? _heightLarge : _heightMedium),
+            padding: EdgeInsets.symmetric(horizontal: large ? JippickSize.space20 : JippickSize.space16),
+            decoration: BoxDecoration(
+              color: bg,
+              borderRadius: BorderRadius.circular(JippickSize.radiusMd),
+              border: border == null ? null : Border.all(color: border, width: JippickSize.borderWidth1),
+            ),
+            child: Row(
+              mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                if (loading) ...[
+                  _Spinner(size: iconSize, color: fg),
+                  const SizedBox(width: JippickSize.space6),
+                ] else if (icon != null) ...[
+                  LineIcon(icon!, size: iconSize, color: fg),
+                  const SizedBox(width: JippickSize.space6),
+                ],
+                Flexible(
+                  child: Text(
+                    label,
+                    textAlign: TextAlign.center,
+                    style: (large ? JippickText.labelL : JippickText.labelM).copyWith(color: fg),
+                  ),
                 ),
-              ),
-            ],
-          ),
-        );
-        // Medium은 보이는 높이 40, 탭 영역 44.
-        return ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: JippickSize.touchTargetMin),
-          child: Align(widthFactor: expand ? null : 1, heightFactor: 1, child: visible),
-        );
-      },
+              ],
+            ),
+          );
+        },
+      ),
     );
   }
 }

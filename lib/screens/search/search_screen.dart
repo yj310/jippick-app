@@ -54,7 +54,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
           ...switch (results) {
             AsyncData(:final value) when value.isEmpty => [
               const EmptyState(
-                illust: AssetImage(JippickImages.illustListingSearch),
+                illust: AssetImage(JippickImages.illustQuestion),
                 title: Ko.searchEmptyTitle,
                 description: Ko.searchEmptyDescription,
               ),

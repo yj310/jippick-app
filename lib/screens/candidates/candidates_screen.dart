@@ -39,7 +39,7 @@ class CandidatesScreen extends ConsumerWidget {
               children: [
                 const PageHeading(title: Ko.tabCandidates),
                 EmptyState(
-                  illust: const AssetImage(JippickImages.illustListingSearch),
+                  illust: const AssetImage(JippickImages.illustQuestion),
                   title: Ko.candidatesEmptyTitle,
                   description: Ko.candidatesEmptyDescription,
                   action: Button(

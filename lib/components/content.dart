@@ -754,6 +754,8 @@ class CompareRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     return Container(
+      // 선까지 합쳐 44예요.
+      constraints: const BoxConstraints(minHeight: JippickSize.touchTargetMin),
       padding: const EdgeInsets.symmetric(vertical: JippickSize.space10),
       decoration: BoxDecoration(
         border: Border(
