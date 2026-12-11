@@ -20,12 +20,7 @@ class QuickMenu extends StatelessWidget {
 
 /// Figma `Quick Menu Item` — 입체 일러스트 + 라벨. Quick Menu 안에서만 써요.
 class QuickMenuItem extends StatelessWidget {
-  const QuickMenuItem({
-    super.key,
-    required this.illust,
-    required this.label,
-    required this.onTap,
-  });
+  const QuickMenuItem({super.key, required this.illust, required this.label, required this.onTap});
 
   final ImageProvider illust;
   final String label;

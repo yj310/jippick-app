@@ -6,12 +6,7 @@ import 'pressable.dart';
 
 /// Figma `Icon Button` — 아이콘만 있는 버튼. 히트 영역 44 × 44, 아이콘 24.
 class IconButton extends StatelessWidget {
-  const IconButton({
-    super.key,
-    required this.icon,
-    required this.label,
-    required this.onTap,
-  });
+  const IconButton({super.key, required this.icon, required this.label, required this.onTap});
 
   final JippickIcons icon;
 
@@ -34,11 +29,7 @@ class IconButton extends StatelessWidget {
           color: pressed ? colors.bgSubtle : null,
           borderRadius: BorderRadius.circular(JippickSize.radiusFull),
         ),
-        child: LineIcon(
-          icon,
-          size: JippickSize.iconSize24,
-          color: colors.iconPrimary,
-        ),
+        child: LineIcon(icon, size: JippickSize.iconSize24, color: colors.iconPrimary),
       ),
     );
   }

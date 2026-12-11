@@ -95,27 +95,21 @@ class ListingCard extends StatelessWidget {
                         price,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: JippickText.titleS.copyWith(
-                          color: colors.textPrimary,
-                        ),
+                        style: JippickText.titleS.copyWith(color: colors.textPrimary),
                       ),
                       const SizedBox(height: JippickSize.space2),
                       Text(
                         name,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: JippickText.bodyS.copyWith(
-                          color: colors.textPrimary,
-                        ),
+                        style: JippickText.bodyS.copyWith(color: colors.textPrimary),
                       ),
                       const SizedBox(height: JippickSize.space2),
                       Text(
                         meta,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: JippickText.captionS.copyWith(
-                          color: colors.textTertiary,
-                        ),
+                        style: JippickText.captionS.copyWith(color: colors.textTertiary),
                       ),
                       Padding(
                         padding: const EdgeInsets.only(top: JippickSize.space6),
@@ -135,8 +129,7 @@ class ListingCard extends StatelessWidget {
           child: Pressable(
             onTap: disabled ? null : onSaveTap,
             semanticLabel: saveLabel,
-            builder: (context, pressed) =>
-                const SizedBox.square(dimension: JippickSize.touchTargetMin),
+            builder: (context, pressed) => const SizedBox.square(dimension: JippickSize.touchTargetMin),
           ),
         ),
       ],
@@ -148,11 +141,7 @@ class ListingCard extends StatelessWidget {
 }
 
 class _Photo extends StatelessWidget {
-  const _Photo({
-    required this.photo,
-    required this.photoTag,
-    required this.saved,
-  });
+  const _Photo({required this.photo, required this.photoTag, required this.saved});
 
   final ImageProvider photo;
   final String photoTag;
@@ -164,10 +153,7 @@ class _Photo extends StatelessWidget {
     return Container(
       height: ListingCard.photoHeight,
       clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        color: colors.bgMuted,
-        borderRadius: BorderRadius.circular(JippickSize.radiusMd),
-      ),
+      decoration: BoxDecoration(color: colors.bgMuted, borderRadius: BorderRadius.circular(JippickSize.radiusMd)),
       child: Stack(
         fit: StackFit.expand,
         children: [
@@ -185,15 +171,8 @@ class _Photo extends StatelessWidget {
                 width: JippickSize.iconSize24,
                 height: JippickSize.iconSize24,
                 alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: colors.bgOnBrand,
-                  shape: BoxShape.circle,
-                ),
-                child: LineIcon(
-                  JippickIcons.bookmark,
-                  size: JippickSize.iconSize16,
-                  color: colors.iconBrand,
-                ),
+                decoration: BoxDecoration(color: colors.bgOnBrand, shape: BoxShape.circle),
+                child: LineIcon(JippickIcons.bookmark, size: JippickSize.iconSize16, color: colors.iconBrand),
               ),
             ),
         ],
@@ -211,22 +190,12 @@ class _Walk extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: JippickSize.space6,
-        vertical: JippickSize.space4,
-      ),
-      decoration: BoxDecoration(
-        color: colors.bgSubtle,
-        borderRadius: BorderRadius.circular(JippickSize.radiusXs),
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: JippickSize.space6, vertical: JippickSize.space4),
+      decoration: BoxDecoration(color: colors.bgSubtle, borderRadius: BorderRadius.circular(JippickSize.radiusXs)),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          LineIcon(
-            JippickIcons.walk,
-            size: JippickSize.iconSize12,
-            color: colors.iconSecondary,
-          ),
+          LineIcon(JippickIcons.walk, size: JippickSize.iconSize12, color: colors.iconSecondary),
           const SizedBox(width: JippickSize.space4),
           Flexible(
             child: Text(

@@ -47,27 +47,16 @@ class TopBar extends StatelessWidget {
 
     return Container(
       constraints: const BoxConstraints(minHeight: JippickSize.layoutBarTop),
-      padding: EdgeInsets.only(
-        left: isPage ? JippickSize.space6 : JippickSize.space16,
-        right: JippickSize.space6,
-      ),
+      padding: EdgeInsets.only(left: isPage ? JippickSize.space6 : JippickSize.space16, right: JippickSize.space6),
       decoration: BoxDecoration(
         color: colors.bgSurface,
         border: Border(
-          bottom: BorderSide(
-            color: colors.borderSubtle,
-            width: JippickSize.borderWidth1,
-          ),
+          bottom: BorderSide(color: colors.borderSubtle, width: JippickSize.borderWidth1),
         ),
       ),
       child: Row(
         children: [
-          if (isPage)
-            IconButton(
-              icon: JippickIcons.arrowLeft,
-              label: Ko.back,
-              onTap: onBack,
-            ),
+          if (isPage) IconButton(icon: JippickIcons.arrowLeft, label: Ko.back, onTap: onBack),
           if (isHome) ...[
             const LogoHorizontal(semanticLabel: Ko.appName),
             const SizedBox(width: JippickSize.space12),
@@ -84,14 +73,8 @@ class TopBar extends StatelessWidget {
                 ),
               ),
             ),
-          if (!isHome && showShare)
-            IconButton(
-              icon: JippickIcons.share,
-              label: Ko.share,
-              onTap: onShare,
-            ),
-          if (showMore)
-            IconButton(icon: JippickIcons.more, label: Ko.more, onTap: onMore),
+          if (!isHome && showShare) IconButton(icon: JippickIcons.share, label: Ko.share, onTap: onShare),
+          if (showMore) IconButton(icon: JippickIcons.more, label: Ko.more, onTap: onMore),
         ],
       ),
     );

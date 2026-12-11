@@ -9,8 +9,7 @@ import 'pressable.dart';
 ///
 /// `active`는 Figma의 Active=1|2|3|4와 같아요. 탭을 5개 이상으로 늘리지 않아요.
 class TabBar extends StatelessWidget {
-  const TabBar({super.key, required this.active, required this.onSelect})
-    : assert(active >= 1 && active <= 4);
+  const TabBar({super.key, required this.active, required this.onSelect}) : assert(active >= 1 && active <= 4);
 
   final int active;
   final ValueChanged<int> onSelect;
@@ -29,18 +28,13 @@ class TabBar extends StatelessWidget {
       decoration: BoxDecoration(
         color: colors.bgSurface,
         border: Border(
-          top: BorderSide(
-            color: colors.borderSubtle,
-            width: JippickSize.borderWidth1,
-          ),
+          top: BorderSide(color: colors.borderSubtle, width: JippickSize.borderWidth1),
         ),
       ),
       padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
       child: ConstrainedBox(
         // 위쪽 선(1)까지 합쳐 64예요.
-        constraints: const BoxConstraints(
-          minHeight: JippickSize.layoutBarTab - JippickSize.borderWidth1,
-        ),
+        constraints: const BoxConstraints(minHeight: JippickSize.layoutBarTab - JippickSize.borderWidth1),
         child: Row(
           children: [
             for (var i = 0; i < _tabs.length; i++)
@@ -120,9 +114,7 @@ class TabItem extends StatelessWidget {
               label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: JippickText.labelXS.copyWith(
-                color: active ? colors.textPrimary : colors.textTertiary,
-              ),
+              style: JippickText.labelXS.copyWith(color: active ? colors.textPrimary : colors.textTertiary),
             ),
           ],
         ),

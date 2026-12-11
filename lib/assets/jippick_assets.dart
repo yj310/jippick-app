@@ -6,8 +6,7 @@ abstract final class JippickImages {
   static const logoHorizontal = 'assets/images/logo_horizontal.svg';
 
   /// Illust/Checkpoint banner — 저해상도(800×619 JPEG). 교체 예정.
-  static const illustCheckpointBanner =
-      'assets/images/illust_checkpoint_banner.jpg';
+  static const illustCheckpointBanner = 'assets/images/illust_checkpoint_banner.jpg';
 
   /// Illust/매물 탐색 · 후보 비교 · 추천 질문 · 방문 기록 (260×260 PNG).
   static const illustListingSearch = 'assets/images/illust_listing_search.png';
@@ -17,6 +16,9 @@ abstract final class JippickImages {
 
   /// Photo/Room (348×152 PNG).
   static const photoRoom = 'assets/images/photo_room.png';
+
+  /// Photo/Room wide — 매물 상세 맨 위 (800×218 PNG).
+  static const photoRoomWide = 'assets/images/photo_room_wide.png';
 
   /// Photo/Floor plan — 저해상도(900×434 JPEG). 교체 예정.
   static const photoFloorPlan = 'assets/images/photo_floor_plan.jpg';

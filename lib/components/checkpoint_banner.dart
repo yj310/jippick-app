@@ -9,12 +9,7 @@ import 'pressable.dart';
 ///
 /// 지금 볼 방의 확인할 항목 수를 한 문장으로 짚어요. 한 화면에 하나만 써요.
 class CheckpointBanner extends StatelessWidget {
-  const CheckpointBanner({
-    super.key,
-    required this.title,
-    required this.action,
-    required this.onTap,
-  });
+  const CheckpointBanner({super.key, required this.title, required this.action, required this.onTap});
 
   /// "한빛빌 201호에서\n확인할 항목 2개".
   final String title;
@@ -71,48 +66,30 @@ class CheckpointBanner extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    title,
-                    style: JippickText.titleM.copyWith(
-                      color: colors.textOnBrand,
-                    ),
-                  ),
+                  Text(title, style: JippickText.titleM.copyWith(color: colors.textOnBrand)),
                   const SizedBox(height: JippickSize.space8),
                   Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: JippickSize.space12,
-                      vertical: JippickSize.space6,
-                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: JippickSize.space12, vertical: JippickSize.space6),
                     decoration: BoxDecoration(
                       color: colors.bgOnBrand,
-                      borderRadius: BorderRadius.circular(
-                        JippickSize.radiusFull,
-                      ),
+                      borderRadius: BorderRadius.circular(JippickSize.radiusFull),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Flexible(
                           child: ConstrainedBox(
-                            constraints: BoxConstraints(
-                              maxWidth: scale.scale(_actionLabelMaxWidth),
-                            ),
+                            constraints: BoxConstraints(maxWidth: scale.scale(_actionLabelMaxWidth)),
                             child: Text(
                               action,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: JippickText.labelSStrong.copyWith(
-                                color: colors.textOnLight,
-                              ),
+                              style: JippickText.labelSStrong.copyWith(color: colors.textOnLight),
                             ),
                           ),
                         ),
                         const SizedBox(width: JippickSize.space4),
-                        LineIcon(
-                          JippickIcons.arrowRight,
-                          size: JippickSize.iconSize16,
-                          color: colors.textOnLight,
-                        ),
+                        LineIcon(JippickIcons.arrowRight, size: JippickSize.iconSize16, color: colors.textOnLight),
                       ],
                     ),
                   ),

@@ -381,11 +381,7 @@ class JippickColors extends ThemeExtension<JippickColors> {
       bgSubtle: Color.lerp(bgSubtle, other.bgSubtle, t)!,
       bgMuted: Color.lerp(bgMuted, other.bgMuted, t)!,
       bgInverse: Color.lerp(bgInverse, other.bgInverse, t)!,
-      bgInversePressed: Color.lerp(
-        bgInversePressed,
-        other.bgInversePressed,
-        t,
-      )!,
+      bgInversePressed: Color.lerp(bgInversePressed, other.bgInversePressed, t)!,
       bgBrand: Color.lerp(bgBrand, other.bgBrand, t)!,
       bgBrandPressed: Color.lerp(bgBrandPressed, other.bgBrandPressed, t)!,
       bgBrandSubtle: Color.lerp(bgBrandSubtle, other.bgBrandSubtle, t)!,
@@ -678,18 +674,8 @@ abstract final class JippickText {
 
 /// 그림자.
 abstract final class JippickShadow {
-  static const shadowSm = BoxShadow(
-    offset: Offset(0, 1),
-    blurRadius: 3,
-    spreadRadius: 0,
-    color: Color(0x14161616),
-  );
-  static const shadowMd = BoxShadow(
-    offset: Offset(0, 6),
-    blurRadius: 16,
-    spreadRadius: 0,
-    color: Color(0x1A161616),
-  );
+  static const shadowSm = BoxShadow(offset: Offset(0, 1), blurRadius: 3, spreadRadius: 0, color: Color(0x14161616));
+  static const shadowMd = BoxShadow(offset: Offset(0, 6), blurRadius: 16, spreadRadius: 0, color: Color(0x1A161616));
   static const shadowSheet = BoxShadow(
     offset: Offset(0, -4),
     blurRadius: 24,

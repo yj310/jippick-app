@@ -16,11 +16,7 @@ enum EyebrowTone {
 
 /// Figma `Eyebrow` — 주황 점 + 작은 라벨. 문장을 넣지 않아요.
 class Eyebrow extends StatelessWidget {
-  const Eyebrow({
-    super.key,
-    required this.label,
-    this.tone = EyebrowTone.defaultTone,
-  });
+  const Eyebrow({super.key, required this.label, this.tone = EyebrowTone.defaultTone});
 
   final String label;
   final EyebrowTone tone;

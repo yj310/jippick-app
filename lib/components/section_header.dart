@@ -5,12 +5,7 @@ import 'line_icon.dart';
 
 /// Figma `Section Header` — 목록 위의 위치 + 제목 + 개수.
 class SectionHeader extends StatelessWidget {
-  const SectionHeader({
-    super.key,
-    required this.location,
-    required this.title,
-    required this.count,
-  });
+  const SectionHeader({super.key, required this.location, required this.title, required this.count});
 
   final String location;
   final String title;
@@ -25,20 +20,14 @@ class SectionHeader extends StatelessWidget {
       children: [
         Row(
           children: [
-            LineIcon(
-              JippickIcons.pin,
-              size: JippickSize.iconSize16,
-              color: colors.iconSecondary,
-            ),
+            LineIcon(JippickIcons.pin, size: JippickSize.iconSize16, color: colors.iconSecondary),
             const SizedBox(width: JippickSize.space4),
             Expanded(
               child: Text(
                 location,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: JippickText.caption.copyWith(
-                  color: colors.textSecondary,
-                ),
+                style: JippickText.caption.copyWith(color: colors.textSecondary),
               ),
             ),
           ],
@@ -59,10 +48,7 @@ class SectionHeader extends StatelessWidget {
               ),
             ),
             const SizedBox(width: JippickSize.space8),
-            Text(
-              count,
-              style: JippickText.caption.copyWith(color: colors.textTertiary),
-            ),
+            Text(count, style: JippickText.caption.copyWith(color: colors.textTertiary)),
           ],
         ),
       ],
