@@ -5,24 +5,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:jippick_app/tokens/tokens.dart';
 
 void main() {
-  test(
-    '생성된 토큰 파일이 JSON과 같아요 (다시 만들어도 바뀌지 않음)',
-    () {
-      final before = File(
-        'lib/tokens/jippick_tokens.g.dart',
-      ).readAsStringSync();
-      final result = Process.runSync('dart', [
-        'run',
-        'tool/generate_tokens.dart',
-      ]);
-      expect(result.exitCode, 0, reason: '${result.stderr}');
-      expect(
-        File('lib/tokens/jippick_tokens.g.dart').readAsStringSync(),
-        before,
-      );
-    },
-    timeout: const Timeout(Duration(minutes: 2)),
-  );
+  test('생성된 토큰 파일이 JSON과 같아요 (다시 만들어도 바뀌지 않음)', () {
+    final before = File('lib/tokens/jippick_tokens.g.dart').readAsStringSync();
+    final result = Process.runSync('dart', ['run', 'tool/generate_tokens.dart']);
+    expect(result.exitCode, 0, reason: '${result.stderr}');
+    expect(File('lib/tokens/jippick_tokens.g.dart').readAsStringSync(), before);
+  }, timeout: const Timeout(Duration(minutes: 2)));
 
   test('이름은 Figma 변수의 코드 이름과 같아요', () {
     expect(JippickColors.light.bgBrand, const Color(0xFFFF6C00));

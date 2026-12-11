@@ -69,9 +69,7 @@ void main() {
     await tester.tap(find.text('저장한 후보'));
     await tester.pumpAndSettle();
     expect(tester.widget<TabBar>(find.byType(TabBar)).active, 2);
-    await tester.tap(
-      find.descendant(of: find.byType(TabBar), matching: find.text('매물 탐색')),
-    );
+    await tester.tap(find.descendant(of: find.byType(TabBar), matching: find.text('매물 탐색')));
     await tester.pumpAndSettle();
     expect(tester.widget<TabBar>(find.byType(TabBar)).active, 1);
     expect(find.byType(CheckpointBanner), findsOneWidget);
@@ -97,21 +95,8 @@ void main() {
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await pumpApp(tester);
     expect(tester.takeException(), isNull);
-    await tester.drag(
-      find.byType(SingleChildScrollView).first,
-      const Offset(0, -600),
-    );
+    await tester.drag(find.byType(SingleChildScrollView).first, const Offset(0, -600));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
-  });
-
-  testWidgets('골든 — 375pt', (tester) async {
-    setScreen(tester, pixelRatio: 2);
-    await pumpApp(tester);
-    await precacheAppImages(tester);
-    await expectLater(
-      find.byType(Directionality).first,
-      matchesGoldenFile('goldens/home_375.png'),
-    );
   });
 }

@@ -10,11 +10,9 @@ const _input = 'tokens/jippick-tokens.json';
 const _output = 'lib/tokens/jippick_tokens.g.dart';
 
 void main() {
-  final json =
-      jsonDecode(File(_input).readAsStringSync()) as Map<String, dynamic>;
+  final json = jsonDecode(File(_input).readAsStringSync()) as Map<String, dynamic>;
   final meta = json[r'$meta'] as Map<String, dynamic>;
-  final primitives = (json['primitives'] as Map<String, dynamic>)
-      .cast<String, String>();
+  final primitives = (json['primitives'] as Map<String, dynamic>).cast<String, String>();
   final color = json['color'] as Map<String, dynamic>;
   final size = json['size'] as Map<String, dynamic>;
   final typography = json['typography'] as Map<String, dynamic>;
@@ -23,9 +21,7 @@ void main() {
   final motion = json['motion'] as Map<String, dynamic>;
 
   final b = StringBuffer()
-    ..writeln(
-      '// 집픽 Design System tokens v${meta['version']} · ${meta['date']}',
-    )
+    ..writeln('// 집픽 Design System tokens v${meta['version']} · ${meta['date']}')
     ..writeln('// $_input에서 만든 파일. 직접 고치지 말고 JSON을 고친 뒤 다시 만들어요.')
     ..writeln('//   dart run tool/generate_tokens.dart')
     ..writeln('// ignore_for_file: constant_identifier_names')
@@ -45,9 +41,7 @@ void main() {
 
   // ── Semantic colors
   final names = color.keys.map(_camel).toList();
-  b.writeln(
-    '/// 역할 색. [JippickColors.light]와 [JippickColors.dark] 가운데 하나를 테마로 전달해요.',
-  );
+  b.writeln('/// 역할 색. [JippickColors.light]와 [JippickColors.dark] 가운데 하나를 테마로 전달해요.');
   b.writeln('class JippickColors extends ThemeExtension<JippickColors> {');
   b.writeln('  const JippickColors({');
   for (final n in names) {
@@ -60,9 +54,7 @@ void main() {
   for (final mode in ['light', 'dark']) {
     b.writeln('\n  static const $mode = JippickColors(');
     color.forEach((name, modes) {
-      b.writeln(
-        '    ${_camel(name)}: ${_ref((modes as Map)[mode] as String, 'JippickPrimitive')},',
-      );
+      b.writeln('    ${_camel(name)}: ${_ref((modes as Map)[mode] as String, 'JippickPrimitive')},');
     });
     b.writeln('  );');
   }
@@ -118,13 +110,9 @@ void main() {
   // ── Font
   b.writeln('/// 글꼴 원시 값.');
   b.writeln('abstract final class JippickFont {');
-  b.writeln(
-    "  static const fontFamilyBase = '${typography['font/family/base']}';",
-  );
+  b.writeln("  static const fontFamilyBase = '${typography['font/family/base']}';");
   for (final w in ['regular', 'medium', 'bold']) {
-    b.writeln(
-      '  static const fontWeight${_cap(w)} = FontWeight.w${typography['font/weight/$w']};',
-    );
+    b.writeln('  static const fontWeight${_cap(w)} = FontWeight.w${typography['font/weight/$w']};');
   }
   for (final s in typography['font/size'] as List) {
     b.writeln('  static const double fontSize$s = $s;');
@@ -135,33 +123,25 @@ void main() {
   b.writeln('}\n');
 
   // ── Text styles
-  b.writeln(
-    '/// 텍스트 스타일 ${textStyles.length}종. 이름은 Figma 스타일 이름과 같아요 (Body/M Strong → bodyMStrong).',
-  );
+  b.writeln('/// 텍스트 스타일 ${textStyles.length}종. 이름은 Figma 스타일 이름과 같아요 (Body/M Strong → bodyMStrong).');
   b.writeln('/// 색은 들어 있지 않아요. 쓰는 곳에서 [JippickColors]의 text/* 색을 입혀요.');
   b.writeln('abstract final class JippickText {');
   textStyles.forEach((name, raw) {
     final s = raw as Map<String, dynamic>;
     final sz = s['size'] as num;
     final lh = s['lineHeight'] as num;
-    final pct = double.parse(
-      (s['letterSpacing'] as String).replaceAll('%', ''),
-    );
+    final pct = double.parse((s['letterSpacing'] as String).replaceAll('%', ''));
     final tracking = _trim(sz * pct / 100);
     b.writeln('  /// $name · $sz/$lh · ${s['weight']} · ${s['letterSpacing']}');
     b.writeln('  static const ${_camel(name)} = TextStyle(');
     b.writeln('    fontFamily: JippickFont.fontFamilyBase,');
     b.writeln('    fontSize: JippickFont.fontSize$sz,');
-    b.writeln(
-      '    height: JippickFont.fontLineHeight$lh / JippickFont.fontSize$sz,',
-    );
+    b.writeln('    height: JippickFont.fontLineHeight$lh / JippickFont.fontSize$sz,');
     b.writeln('    fontWeight: FontWeight.w${s['weight']},');
     b.writeln('    letterSpacing: $tracking,');
     b.writeln('    leadingDistribution: TextLeadingDistribution.even,');
     if (s['numeric'] != null) {
-      b.writeln(
-        '    fontFeatures: [FontFeature.tabularFigures(), FontFeature.liningFigures()],',
-      );
+      b.writeln('    fontFeatures: [FontFeature.tabularFigures(), FontFeature.liningFigures()],');
     }
     b.writeln('  );');
   });
@@ -191,14 +171,9 @@ void main() {
 /// `bg/brand-pressed` → `bgBrandPressed`, `Body/M Strong` → `bodyMStrong`,
 /// `border-width/1-5` → `borderWidth15`.
 String _camel(String name) {
-  final parts = name
-      .split(RegExp(r'[/\- ]'))
-      .where((p) => p.isNotEmpty)
-      .toList();
+  final parts = name.split(RegExp(r'[/\- ]')).where((p) => p.isNotEmpty).toList();
   final first = parts.first;
-  return first[0].toLowerCase() +
-      first.substring(1) +
-      parts.skip(1).map(_cap).join();
+  return first[0].toLowerCase() + first.substring(1) + parts.skip(1).map(_cap).join();
 }
 
 String _cap(String s) => s[0].toUpperCase() + s.substring(1);
@@ -217,9 +192,6 @@ String _ref(String alias, String? prefix) {
 }
 
 String _trim(num v) {
-  final s = v
-      .toStringAsFixed(4)
-      .replaceFirst(RegExp(r'0+$'), '')
-      .replaceFirst(RegExp(r'\.$'), '');
+  final s = v.toStringAsFixed(4).replaceFirst(RegExp(r'0+$'), '').replaceFirst(RegExp(r'\.$'), '');
   return s == '-0' ? '0' : s;
 }
