@@ -292,16 +292,18 @@ class Segment extends StatelessWidget {
         duration: JippickMotion.motionDurationFast,
         constraints: const BoxConstraints(minHeight: _height),
         padding: const EdgeInsets.symmetric(horizontal: JippickSize.space12),
-        alignment: Alignment.center,
         decoration: BoxDecoration(
           color: selected ? colors.bgElevated : null,
           borderRadius: BorderRadius.circular(JippickSize.radiusSm),
           boxShadow: selected ? const [JippickShadow.shadowSm] : null,
         ),
-        child: Text(
-          label,
-          textAlign: TextAlign.center,
-          style: JippickText.labelM.copyWith(color: selected ? colors.textPrimary : colors.textSecondary),
+        child: Center(
+          heightFactor: 1,
+          child: Text(
+            label,
+            textAlign: TextAlign.center,
+            style: JippickText.labelM.copyWith(color: selected ? colors.textPrimary : colors.textSecondary),
+          ),
         ),
       ),
     );

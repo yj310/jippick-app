@@ -88,6 +88,10 @@ class _RenderTapArea extends RenderProxyBox {
     if (position.dy < -extra || position.dy >= size.height + extra) return false;
     // 넓어진 곳을 눌러도 안쪽 위젯이 받도록 위치를 안으로 당겨요.
     final inside = Offset(position.dx, position.dy.clamp(0.0, size.height - 0.001));
-    return child?.hitTest(result, position: inside) ?? false;
+    if (child?.hitTest(result, position: inside) ?? false) {
+      result.add(BoxHitTestEntry(this, position));
+      return true;
+    }
+    return false;
   }
 }

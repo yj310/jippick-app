@@ -48,19 +48,23 @@ class SectionTitle extends StatelessWidget {
     final colors = context.colors;
     return Row(
       children: [
-        Flexible(
-          child: Semantics(
-            header: true,
-            child: Text(title, style: JippickText.titleS.copyWith(color: colors.textPrimary)),
+        Expanded(
+          child: Row(
+            children: [
+              Flexible(
+                child: Semantics(
+                  header: true,
+                  child: Text(title, style: JippickText.titleS.copyWith(color: colors.textPrimary)),
+                ),
+              ),
+              if (count != null) ...[
+                const SizedBox(width: JippickSize.space6),
+                CountBadge(label: count!, shape: CountBadgeShape.rounded),
+              ],
+            ],
           ),
         ),
-        if (count != null) ...[
-          const SizedBox(width: JippickSize.space6),
-          CountBadge(label: count!, shape: CountBadgeShape.rounded),
-        ],
-        const SizedBox(width: JippickSize.space6),
-        const Spacer(),
-        if (status != null) status!,
+        if (status != null) ...[const SizedBox(width: JippickSize.space6), status!],
       ],
     );
   }

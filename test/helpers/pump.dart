@@ -26,7 +26,7 @@ Future<void> loadPretendard() async {
 }
 
 /// 컴포넌트 하나를 테마 안에 띄워요.
-Future<void> pumpComponent(WidgetTester tester, Widget child, {double width = 343}) async {
+Future<void> pumpComponent(WidgetTester tester, Widget child, {double width = 343, bool settle = true}) async {
   await tester.pumpWidget(
     MaterialApp(
       theme: JippickTheme.light(),
@@ -40,7 +40,11 @@ Future<void> pumpComponent(WidgetTester tester, Widget child, {double width = 34
       ),
     ),
   );
-  await tester.pumpAndSettle();
+  if (settle) {
+    await tester.pumpAndSettle();
+  } else {
+    await tester.pump();
+  }
 }
 
 /// 화면 크기를 pt로 정해요.
