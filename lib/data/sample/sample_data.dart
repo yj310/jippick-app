@@ -1,5 +1,9 @@
 import '../../assets/jippick_assets.dart';
 import '../models/listing.dart';
+import '../models/question.dart';
+import '../models/term.dart';
+import 'demo_data.dart';
+import 'sample_terms.dart';
 
 /// 예시 데이터. 값은 Figma 예시 화면에 적힌 그대로예요.
 abstract final class SampleData {
@@ -70,4 +74,32 @@ abstract final class SampleData {
 
   /// 예시 화면에서 처음부터 방문 후보에 저장돼 있는 집.
   static const initialSavedIds = {'cheongun-302'};
+}
+
+/// 예시 데이터 한 벌.
+class SampleSet {
+  const SampleSet({required this.home, required this.listings, required this.terms, required this.userData});
+
+  final HomeFeed home;
+  final List<Listing> listings;
+  final List<Term> terms;
+
+  /// 처음 켰을 때의 방문 후보와 질문.
+  final UserData userData;
+
+  /// Figma 예시 화면에 적힌 값만. 테스트와 Figma 비교는 이걸로 해요.
+  static const figma = SampleSet(
+    home: SampleData.home,
+    listings: SampleData.listings,
+    terms: SampleTerms.all,
+    userData: UserData(savedIds: SampleData.initialSavedIds, questions: []),
+  );
+
+  /// 앱을 켜면 보이는, 넉넉하게 늘린 예시.
+  static final demo = SampleSet(
+    home: DemoData.home,
+    listings: DemoData.listings,
+    terms: SampleTerms.demo,
+    userData: DemoData.userData,
+  );
 }

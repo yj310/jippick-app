@@ -149,10 +149,19 @@ class VisitModeScreen extends ConsumerStatefulWidget {
 
 class _VisitModeScreenState extends ConsumerState<VisitModeScreen> {
   /// 들어올 때 아직 묻지 않은 질문들. 순서와 개수는 그대로 둬요.
-  late final List<String> _ids = [
-    for (final q in ref.read(questionsProvider))
-      if (!q.asked) q.id,
-  ];
+  late final List<String> _ids = _unasked();
+
+  /// 질문 노트에 보이는 순서(집별)대로 물어요.
+  List<String> _unasked() {
+    final questions = ref.read(questionsProvider);
+    final listings = ref.read(listingsProvider).value;
+    final ordered = listings == null ? questions : [for (final (_, qs) in groupByListing(questions, listings)) ...qs];
+    return [
+      for (final q in ordered)
+        if (!q.asked) q.id,
+    ];
+  }
+
   int _index = 0;
 
   @override
@@ -185,7 +194,20 @@ class _VisitModeScreenState extends ConsumerState<VisitModeScreen> {
               padding: const EdgeInsets.only(top: JippickSize.space8),
               child: GroupHeader(name: listing.name, count: '$inHouse'),
             ),
-          QuestionCardView(question: current, size: QuestionCardSize.large),
+          // 다음 질문은 옆에서 밀려 들어와요.
+          AnimatedSwitcher(
+            duration: JippickMotion.motionDurationBase,
+            switchInCurve: JippickMotion.motionEasingStandard,
+            layoutBuilder: (current, previous) => Stack(alignment: Alignment.topCenter, children: [?current]),
+            transitionBuilder: (child, animation) => FadeTransition(
+              opacity: animation,
+              child: SlideTransition(
+                position: Tween(begin: const Offset(0.12, 0), end: Offset.zero).animate(animation),
+                child: child,
+              ),
+            ),
+            child: QuestionCardView(key: ValueKey(current.id), question: current, size: QuestionCardSize.large),
+          ),
           const SizedBox(height: JippickSize.space48),
         ],
       ),
@@ -200,7 +222,13 @@ class _VisitModeScreenState extends ConsumerState<VisitModeScreen> {
           expand: true,
           onTap: () {
             ref.read(questionsProvider.notifier).markAsked(current.id);
-            setState(() => _index++);
+            if (_index + 1 < _ids.length) {
+              setState(() => _index++);
+            } else {
+              // 마지막 질문이면 빈 화면을 거치지 않고 바로 질문 노트로 돌아가요.
+              ref.read(toastProvider.notifier).show(Ko.toastAllAsked, kind: ToastKind.success);
+              context.pop();
+            }
           },
         ),
       ),

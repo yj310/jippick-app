@@ -63,16 +63,15 @@ void main() {
     handle.dispose();
   });
 
-  testWidgets('탭 바와 "저장한 후보" 칩은 방문 후보 탭으로 가요', (tester) async {
+  testWidgets('"저장한 후보" 칩은 탭을 옮기지 않고 이 목록에서 걸러요', (tester) async {
     setScreen(tester);
     await pumpApp(tester);
     await tester.tap(find.text('저장한 후보'));
     await tester.pumpAndSettle();
-    expect(tester.widget<TabBar>(find.byType(TabBar)).active, 2);
-    await tester.tap(find.descendant(of: find.byType(TabBar), matching: find.text('매물 탐색')));
-    await tester.pumpAndSettle();
     expect(tester.widget<TabBar>(find.byType(TabBar)).active, 1);
-    expect(find.byType(CheckpointBanner), findsOneWidget);
+    expect(find.byType(ListingCard), findsOneWidget);
+    expect(find.text('상도동 청운하우스 302호'), findsOneWidget);
+    expect(find.text('1개 매물'), findsOneWidget);
   });
 
   for (final width in [320.0, 360.0, 375.0, 430.0]) {

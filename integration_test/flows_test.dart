@@ -5,6 +5,7 @@ import 'package:integration_test/integration_test.dart';
 import 'package:jippick_app/app/app.dart';
 import 'package:jippick_app/components/components.dart';
 import 'package:jippick_app/data/providers.dart';
+import 'package:jippick_app/data/sample/sample_data.dart';
 import 'package:jippick_app/data/user_data_store.dart';
 
 /// 실제 기기(시뮬레이터 · 에뮬레이터)에서 여덟 흐름을 처음부터 끝까지 눌러 봐요.
@@ -34,7 +35,11 @@ void main() {
 
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [userDataStoreProvider.overrideWithValue(MemoryUserDataStore())],
+        // Figma 예시 화면의 값으로 흐름을 확인해요.
+        overrides: [
+          sampleSetProvider.overrideWithValue(SampleSet.figma),
+          userDataStoreProvider.overrideWithValue(MemoryUserDataStore()),
+        ],
         child: const JippickApp(),
       ),
     );

@@ -12,8 +12,13 @@ abstract interface class ListingRepository {
 
   Future<Listing> fetchListing(String id);
 
-  /// 이름·동네·학교로 찾고 거래 종류로 거른 뒤 월세 낮은 순으로 돌려줘요.
-  Future<List<Listing>> search({required String query, DealType? dealType});
+  /// 이름·동네·역·학교로 찾고 거래 종류로 거른 뒤, 값이 낮은 순으로 [limit]곳씩 돌려줘요.
+  ///
+  /// 월세는 월세 낮은 순, 전세는 그 뒤에 보증금 낮은 순이에요.
+  Future<ListingPage> search({required String query, DealType? dealType, int offset = 0, int limit = pageSize});
+
+  /// 한 번에 불러오는 개수.
+  static const pageSize = 8;
 }
 
 /// 용어를 읽는 경계.

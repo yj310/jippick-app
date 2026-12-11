@@ -70,14 +70,18 @@ class ScreenFrame extends ConsumerWidget {
 
 /// Body의 기본 스크롤. 좌우 여백은 16으로 고정이고 안쪽이 늘어나요.
 class ScreenBody extends StatelessWidget {
-  const ScreenBody({super.key, required this.children, this.gap = JippickSize.layoutSectionGap});
+  const ScreenBody({super.key, required this.children, this.gap = JippickSize.layoutSectionGap, this.controller});
 
   final List<Widget> children;
+
+  /// 목록 끝에서 이어 불러올 때 스크롤 위치를 봐요.
+  final ScrollController? controller;
   final double gap;
 
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
+      controller: controller,
       padding: const EdgeInsets.all(JippickSize.layoutScreenMargin),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

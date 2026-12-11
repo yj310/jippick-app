@@ -13,11 +13,11 @@ abstract interface class UserDataStore {
   Future<void> write(UserData data);
 }
 
-/// 처음 켰을 때의 값. 예시 화면처럼 청운하우스 302호가 방문 후보에 있어요.
-const initialUserData = UserData(savedIds: SampleData.initialSavedIds, questions: []);
+/// Figma 예시 화면의 처음 값. 청운하우스 302호만 방문 후보에 있어요. 테스트의 기본값이에요.
+final initialUserData = SampleSet.figma.userData;
 
 class MemoryUserDataStore implements UserDataStore {
-  MemoryUserDataStore([this.current = initialUserData]);
+  MemoryUserDataStore([UserData? initial]) : current = initial ?? initialUserData;
 
   @override
   UserData current;
@@ -29,16 +29,18 @@ class MemoryUserDataStore implements UserDataStore {
 class PrefsUserDataStore implements UserDataStore {
   PrefsUserDataStore._(this._prefs, this.current);
 
-  static const _key = 'jippick.userData.v1';
+  /// v2: 예시 데이터를 늘리면서 처음 값이 바뀌었어요.
+  static const _key = 'jippick.userData.v2';
 
   final SharedPreferences _prefs;
 
   @override
   UserData current;
 
-  static Future<PrefsUserDataStore> load() async {
+  /// 저장된 것이 없으면 [initial]로 시작해요.
+  static Future<PrefsUserDataStore> load({required UserData initial}) async {
     final prefs = await SharedPreferences.getInstance();
-    var data = initialUserData;
+    var data = initial;
     final raw = prefs.getString(_key);
     if (raw != null) {
       try {

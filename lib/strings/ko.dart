@@ -30,11 +30,14 @@ abstract final class Ko {
   static const filterAll = '전체';
   static const filterRentUnder50 = '월세 50만 원 이하';
   static const filterSaved = '저장한 후보';
+  static const seeMoreListings = '매물 더 보기'; // 새 문구
   static String listingCount(int count) => '$count개 매물';
 
   // ── Listing Card
   static String checkpointCount(int count) => '체크포인트 $count개';
   static String rent(String amount) => '월세 $amount';
+  static String jeonse(String amount) => '전세 $amount'; // 새 문구
+  static String listingMetaJeonse({required String maintenance}) => '관리비 $maintenance'; // 새 문구
   static String listingMeta({required String deposit, required String maintenance}) =>
       '보증금 $deposit · 관리비 $maintenance';
   static String walk(String school, int minutes) => '$school 도보 $minutes분';
@@ -72,6 +75,8 @@ abstract final class Ko {
   static String searchResultOf(String query) => '"$query" 검색 결과';
   static String roomCount(int n) => '원룸 $n곳';
   static const sortRentAsc = '월세 낮은 순';
+  static const sortDepositAsc = '보증금 낮은 순'; // 새 문구
+  static const loadMoreErrorTitle = '이어서 불러오지 못했어요'; // 새 문구
   static const searchEmptyTitle = '찾는 매물이 없어요';
   static const searchEmptyDescription = '동네나 학교 이름을 바꿔서 다시 찾아보세요.';
 
@@ -132,6 +137,8 @@ abstract final class Ko {
   static const toastMemoSaved = '메모를 저장했어요.';
   static const toastQuestionRemoved = '질문을 지웠어요.'; // 새 문구
   static const toastCopied = '내용을 복사했어요.'; // 새 문구
+  static const toastSaved = '방문 후보에 담았어요.'; // 새 문구
+  static const toastAllAsked = '질문을 모두 물어봤어요.'; // 새 문구
 
   // ── 15 답변 메모 · 질문 직접 추가 · 준비 메모 (Bottom Sheet)
   static const answerPlaceholder = '들은 답을 그대로 적어 주세요';

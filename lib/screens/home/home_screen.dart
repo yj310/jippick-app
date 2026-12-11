@@ -12,7 +12,7 @@ import '../../tokens/tokens.dart';
 import '../common/listing_views.dart';
 import '../common/screen_frame.dart';
 
-enum _HomeFilter { all, rentUnder50 }
+enum _HomeFilter { all, rentUnder50, saved }
 
 /// 01 홈 · 매물 탐색 (로딩 09, 오류 10)
 class HomeScreen extends ConsumerStatefulWidget {
@@ -26,6 +26,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   _HomeFilter _filter = _HomeFilter.all;
 
   static const _rentLimitWon = 500000;
+
+  /// 홈에는 여기까지만 보여 주고, 나머지는 매물 찾기에서 이어 봐요.
+  static const _previewCount = 6;
 
   @override
   Widget build(BuildContext context) {
@@ -43,11 +46,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final value = feed.value;
     final loading = feed.isLoading;
     final failed = feed.hasError && !loading;
+    final all = value?.listings ?? const <Listing>[];
     final listings = switch (_filter) {
-      _HomeFilter.all => value?.listings ?? const <Listing>[],
-      _HomeFilter.rentUnder50 =>
-        (value?.listings ?? const <Listing>[]).where((l) => l.rentWon <= _rentLimitWon).toList(),
+      _HomeFilter.all => all,
+      _HomeFilter.rentUnder50 => all.where((l) => !l.isJeonse && l.rentWon <= _rentLimitWon).toList(),
+      _HomeFilter.saved => all.where((l) => saved.contains(l.id)).toList(),
     };
+    final preview = listings.take(_previewCount).toList();
 
     return ScreenFrame(
       // 홈의 더보기는 Figma에 연결된 동작이 없어요.
@@ -73,7 +78,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 illust: const AssetImage(JippickImages.illustCompare),
                 label: Ko.quickCompare,
                 // 비교할 두 집이 없으면 방문 후보에서 먼저 골라요.
-                onTap: () => context.go(saved.length >= 2 ? Routes.compare : Routes.candidates),
+                onTap: () => saved.length >= 2 ? context.push(Routes.homeCompare) : context.go(Routes.candidates),
               ),
               QuickMenuItem(
                 illust: const AssetImage(JippickImages.illustQuestion),
@@ -110,8 +115,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   onTap: () => setState(() => _filter = _HomeFilter.rentUnder50),
                 ),
                 const SizedBox(width: JippickSize.space6),
-                // 저장한 후보는 필터가 아니라 방문 후보 탭으로 가요 (프로토타입 연결).
-                FilterChip(label: Ko.filterSaved, selected: false, onTap: () => context.go(Routes.candidates)),
+                // 탭을 옮기지 않고 이 목록에서 바로 걸러요.
+                FilterChip(
+                  label: Ko.filterSaved,
+                  selected: _filter == _HomeFilter.saved,
+                  onTap: () => setState(() => _filter = _HomeFilter.saved),
+                ),
               ],
             ),
           ),
@@ -129,8 +138,23 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 onTap: () => ref.invalidate(homeFeedProvider),
               ),
             )
-          else
-            ListingGrid(listings: listings),
+          else if (listings.isEmpty && _filter == _HomeFilter.saved)
+            const EmptyState(
+              illust: AssetImage(JippickImages.illustQuestion),
+              title: Ko.candidatesEmptyTitle,
+              description: Ko.candidatesEmptyDescription,
+            )
+          else ...[
+            ListingGrid(listings: preview),
+            if (listings.length > preview.length)
+              Button(
+                label: Ko.seeMoreListings,
+                type: ButtonType.outline,
+                size: ButtonSize.medium,
+                expand: true,
+                onTap: () => context.push(Routes.search),
+              ),
+          ],
         ],
       ),
     );

@@ -63,6 +63,7 @@ class Listing {
     required this.included,
     required this.loan,
     required this.checkpoints,
+    this.station = '',
   });
 
   final String id;
@@ -101,6 +102,11 @@ class Listing {
 
   final List<Checkpoint> checkpoints;
 
+  /// 가까운 역. 검색에서 찾을 때 써요. 화면에는 적지 않아요.
+  final String station;
+
+  bool get isJeonse => dealType == DealType.jeonse;
+
   /// "상도동 한빛빌 201호"
   String get name => '$neighborhood $building';
 }
@@ -118,4 +124,17 @@ class HomeFeed {
   /// 배너가 짚는, 지금 볼 방.
   final Listing featured;
   final List<Listing> listings;
+}
+
+/// 이어 불러오는 목록의 한 쪽.
+class ListingPage {
+  const ListingPage({required this.items, required this.total, required this.nextOffset});
+
+  final List<Listing> items;
+
+  /// 조건에 맞는 전체 개수.
+  final int total;
+
+  /// 다음에 불러올 자리. 더 없으면 null.
+  final int? nextOffset;
 }

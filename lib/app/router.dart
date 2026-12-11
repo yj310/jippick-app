@@ -12,6 +12,9 @@ import '../tokens/tokens.dart';
 import 'routes.dart';
 
 /// 화면 이동 규칙. Figma 프로토타입 연결을 옮긴 거예요 (Specs 1. 화면과 이동).
+///
+/// 매물 상세와 후보 비교는 매물 탐색·방문 후보 두 탭 모두에 있어요. 연 탭 안에 쌓여서
+/// 뒤로 가면 온 화면으로 돌아가요.
 GoRouter buildRouter({String initialLocation = Routes.home}) {
   return GoRouter(
     initialLocation: initialLocation,
@@ -32,6 +35,7 @@ GoRouter buildRouter({String initialLocation = Routes.home}) {
                     pageBuilder: (context, state) =>
                         _page(state, ListingDetailScreen(listingId: state.pathParameters['id']!)),
                   ),
+                  GoRoute(path: 'compare', pageBuilder: (context, state) => _page(state, const CompareScreen())),
                 ],
               ),
             ],
@@ -44,6 +48,11 @@ GoRouter buildRouter({String initialLocation = Routes.home}) {
                 builder: (context, state) => const CandidatesScreen(),
                 routes: [
                   GoRoute(path: 'compare', pageBuilder: (context, state) => _page(state, const CompareScreen())),
+                  GoRoute(
+                    path: 'listing/:id',
+                    pageBuilder: (context, state) =>
+                        _page(state, ListingDetailScreen(listingId: state.pathParameters['id']!)),
+                  ),
                 ],
               ),
             ],

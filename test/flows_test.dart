@@ -223,7 +223,22 @@ void main() {
     await tester.tap(find.text('방문 후보에 저장'));
     await tester.pumpAndSettle();
 
+    // 저장한 뒤에도 매물 상세에 머물고, 버튼이 비교로 바뀌어요.
+    expect(find.text('방문 후보에 담았어요.'), findsOneWidget);
+    expect(find.text('매물 상세'), findsOneWidget);
+    await letToastGo(tester);
+    await tester.tap(find.text('후보 비교하기'));
+    await tester.pumpAndSettle();
+
+    // 비교는 매물 탐색 탭 안에서 열리고, 뒤로 가면 보던 집으로 돌아와요.
+    expect(find.text('후보 조건 비교'), findsOneWidget);
+    expect(tester.widget<TabBar>(find.byType(TabBar)).active, 1);
+    await tester.tap(find.bySemanticsLabel('뒤로'));
+    await tester.pumpAndSettle();
+    expect(find.text('매물 상세'), findsOneWidget);
+
     // 14 방문 후보
+    await goTab(tester, '방문 후보');
     expect(find.text('방문하려고 담아 둔 집 2곳'), findsOneWidget);
     expect(find.byType(ListingCard), findsNWidgets(2));
     await tester.tap(find.text('두 집 비교하기'));
@@ -340,7 +355,7 @@ void main() {
     testWidgets('앱을 다시 켜도 담은 질문, 메모, 물어봤는지, 방문 후보가 남아 있어요', (tester) async {
       setScreen(tester);
       SharedPreferences.setMockInitialValues({});
-      final store = (await tester.runAsync(PrefsUserDataStore.load))!;
+      final store = (await tester.runAsync(() => PrefsUserDataStore.load(initial: initialUserData)))!;
       await pumpApp(tester, overrides: [withStore(store)]);
       await addLoanQuestion(tester);
       await goTab(tester, '질문 노트');
@@ -352,6 +367,9 @@ void main() {
       await tester.tap(find.text('질문 전'));
       await tester.pumpAndSettle();
       await letToastGo(tester);
+      // 매물 탐색 탭은 보던 매물 상세를 기억해요. 한 번 더 누르면 홈으로 가요.
+      await goTab(tester, '매물 탐색');
+      expect(find.text('매물 상세'), findsOneWidget);
       await goTab(tester, '매물 탐색');
       final handle = tester.ensureSemantics();
       await tester.tap(find.bySemanticsLabel('방문 후보에 저장'));
@@ -359,7 +377,7 @@ void main() {
       handle.dispose();
 
       // 다시 켜요.
-      final reloaded = (await tester.runAsync(PrefsUserDataStore.load))!;
+      final reloaded = (await tester.runAsync(() => PrefsUserDataStore.load(initial: initialUserData)))!;
       expect(reloaded.current.savedIds, {'cheongun-302', 'hanbit-201'});
       await pumpApp(tester, overrides: [withStore(reloaded)]);
       await goTab(tester, '질문 노트');

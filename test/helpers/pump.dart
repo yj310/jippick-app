@@ -10,6 +10,7 @@ import 'package:jippick_app/app/router.dart';
 import 'package:jippick_app/app/routes.dart';
 import 'package:jippick_app/data/models/question.dart';
 import 'package:jippick_app/data/providers.dart';
+import 'package:jippick_app/data/sample/sample_data.dart';
 import 'package:jippick_app/data/sample/sample_listing_repository.dart';
 import 'package:jippick_app/data/user_data_store.dart';
 import 'package:jippick_app/components/components.dart' show TabBar;
@@ -62,12 +63,14 @@ Future<void> pumpApp(
   String initialLocation = Routes.home,
   List overrides = const [],
   bool settle = true,
+  SampleSet? sampleSet,
 }) async {
   await tester.pumpWidget(
     ProviderScope(
       // 앱을 다시 띄울 때 이전 상태가 남지 않게 해요.
       key: UniqueKey(),
-      overrides: [...overrides],
+      // 테스트는 Figma 예시 화면의 값으로 해요. 앱의 넉넉한 예시는 따로 확인해요.
+      overrides: [sampleSetProvider.overrideWithValue(sampleSet ?? SampleSet.figma), ...overrides],
       child: JippickApp(router: buildRouter(initialLocation: initialLocation)),
     ),
   );

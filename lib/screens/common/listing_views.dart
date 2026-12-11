@@ -28,6 +28,9 @@ String photoTagLabel(PhotoKind kind) => switch (kind) {
   PhotoKind.floorPlan => Ko.photoFloorPlan,
 };
 
+/// 카드의 큰 글씨. 월세는 월세, 전세는 보증금을 적어요.
+String listingPrice(Listing l) => l.isJeonse ? Ko.jeonse(formatWon(l.depositWon)) : Ko.rent(formatWon(l.rentWon));
+
 /// 매물 카드 2열. 폭이 달라져도 두 칸을 유지해요.
 class ListingGrid extends ConsumerWidget {
   const ListingGrid({super.key, required this.listings});
@@ -44,13 +47,16 @@ class ListingGrid extends ConsumerWidget {
         photo: AssetImage(l.photo),
         photoTag: photoTagLabel(l.photoKind),
         checkpoint: Ko.checkpointCount(l.checkpoints.length),
-        price: Ko.rent(formatWon(l.rentWon)),
+        price: listingPrice(l),
         name: l.name,
-        meta: Ko.listingMeta(deposit: formatWon(l.depositWon), maintenance: formatWon(l.maintenanceWon)),
+        meta: l.isJeonse
+            ? Ko.listingMetaJeonse(maintenance: formatWon(l.maintenanceWon))
+            : Ko.listingMeta(deposit: formatWon(l.depositWon), maintenance: formatWon(l.maintenanceWon)),
         walk: Ko.walk(l.school, l.walkMinutes),
         saved: isSaved,
         saveLabel: isSaved ? Ko.unsave : Ko.saveToCandidates,
-        onTap: () => context.push(Routes.listing(l.id)),
+        // 지금 탭 안에서 열어요.
+        onTap: () => context.push(Routes.listingFrom(GoRouterState.of(context).uri.path, l.id)),
         onSaveTap: () => ref.read(savedListingsProvider.notifier).toggle(l.id),
       );
     }

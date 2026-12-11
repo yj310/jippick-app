@@ -22,4 +22,9 @@ abstract final class JippickImages {
 
   /// Photo/Floor plan — 저해상도(900×434 JPEG). 교체 예정.
   static const photoFloorPlan = 'assets/images/photo_floor_plan.jpg';
+
+  /// 예시 매물용 사진 (`tool/generate_mock_images.py`로 만든 것). Figma에 없는 임시 그림이에요.
+  static String mockPlan(int n) => 'assets/images/mock/plan_$n.jpg';
+  static String mockRoom(String key) => 'assets/images/mock/room_$key.jpg';
+  static String mockRoomWide(String key) => 'assets/images/mock/room_${key}_wide.jpg';
 }

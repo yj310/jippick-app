@@ -120,4 +120,103 @@ abstract final class SampleTerms {
       question: '중개보수는 얼마인가요?', // 새 문구
     ),
   ];
+
+  /// Figma 용어 사전에 없는 용어. 예시 데이터를 늘리려고 새로 썼어요. **전부 새 문구이고 검수 전**이에요.
+  static const extra = <Term>[
+    // ── 돈
+    Term(
+      id: 'jeonse',
+      name: '전세',
+      category: TermCategory.money,
+      summary: '월세 없이 큰 보증금을 맡기고 사는 방식',
+      meaning: '다달이 내는 돈 없이 큰 보증금을 맡기고 사는 방식이에요.',
+      reason: '맡기는 돈이 커서, 집에 잡힌 빚과 보증보험을 먼저 확인해요.',
+      question: '전세 보증금을 지키려면 어떤 서류를 확인하면 되나요?',
+    ),
+    Term(
+      id: 'semi-jeonse',
+      name: '반전세',
+      category: TermCategory.money,
+      summary: '보증금을 높이고 월세를 낮춘 방식',
+      meaning: '보증금을 높이는 대신 월세를 낮춘 방식이에요.',
+      reason: '보증금과 월세를 얼마나 바꿀 수 있는지는 집마다 달라요.',
+      question: '보증금을 올리면 월세를 얼마나 낮출 수 있나요?',
+    ),
+    Term(
+      id: 'utilities',
+      name: '공과금',
+      category: TermCategory.money,
+      summary: '전기·수도·가스처럼 쓴 만큼 내는 요금',
+      meaning: '전기·수도·가스처럼 쓴 만큼 내는 요금이에요.',
+      reason: '관리비에 들어 있지 않으면 다달이 따로 내야 해요.',
+      question: '전기·수도·가스 요금은 한 달에 보통 얼마쯤 나오나요?',
+    ),
+    // ── 권리
+    Term(
+      id: 'opposing-power',
+      name: '대항력',
+      category: TermCategory.rights,
+      summary: '집주인이 바뀌어도 계속 살 수 있는 힘',
+      meaning: '집주인이 바뀌어도 계약한 기간 동안 계속 살 수 있는 힘이에요.',
+      reason: '이사하고 전입신고를 해야 생겨요. 전입신고를 할 수 있는 집인지 확인해요.',
+      question: '이사하는 날 바로 전입신고를 할 수 있나요?',
+    ),
+    Term(
+      id: 'priority-repayment',
+      name: '우선변제권',
+      category: TermCategory.rights,
+      summary: '집이 넘어가도 보증금을 먼저 돌려받는 권리',
+      meaning: '집이 경매로 넘어가도 보증금을 먼저 돌려받을 수 있는 권리예요.',
+      reason: '전입신고와 확정일자를 둘 다 갖춰야 생겨요.',
+      question: '확정일자를 받는 데 필요한 서류가 있나요?',
+    ),
+    Term(
+      id: 'senior-deposit',
+      name: '선순위 보증금',
+      category: TermCategory.rights,
+      summary: '나보다 먼저 돌려받는 다른 세입자의 보증금',
+      meaning: '같은 건물에서 나보다 먼저 돌려받는 다른 세입자의 보증금이에요.',
+      reason: '먼저 나가는 돈이 많으면 내 보증금을 돌려받기 어려울 수 있어요.',
+      question: '이 건물에 저보다 먼저 들어온 세입자의 보증금이 얼마인지 알 수 있나요?',
+    ),
+    // ── 계약
+    Term(
+      id: 'implicit-renewal',
+      name: '묵시적 갱신',
+      category: TermCategory.contract,
+      summary: '서로 말이 없으면 계약이 그대로 이어지는 것',
+      meaning: '계약이 끝날 때 서로 말이 없으면 같은 조건으로 이어지는 것을 말해요.',
+      reason: '나가거나 조건을 바꾸려면 언제까지 말해야 하는지 알아 둬요.',
+      question: '계약을 이어 가지 않으려면 언제까지 말씀드려야 하나요?',
+    ),
+    Term(
+      id: 'restoration',
+      name: '원상복구',
+      category: TermCategory.contract,
+      summary: '나갈 때 집을 처음 상태로 돌려놓는 일',
+      meaning: '나갈 때 집을 들어올 때의 상태로 돌려놓는 일이에요.',
+      reason: '어디까지 돌려놓아야 하는지 미리 정해 두면 나갈 때 다툼이 줄어요.',
+      question: '나갈 때 제가 고쳐 놓아야 하는 범위가 어디까지인가요?',
+      prepMemo: '들어가는 날 벽과 바닥 사진 찍어 두기',
+    ),
+    Term(
+      id: 'renewal-right',
+      name: '계약갱신요구권',
+      category: TermCategory.contract,
+      summary: '계약을 한 번 더 이어 가자고 요구할 권리',
+      meaning: '계약이 끝날 때 한 번 더 이어 가자고 요구할 수 있는 권리예요.',
+      reason: '쓸 수 있는 때와 횟수가 정해져 있어요.',
+      question: '계약이 끝날 때 같은 조건으로 한 번 더 살 수 있나요?',
+    ),
+  ];
+
+  /// 분류 순서대로 합친 것.
+  static final demo = <Term>[
+    for (final c in TermCategory.values) ...[
+      for (final t in all)
+        if (t.category == c) t,
+      for (final t in extra)
+        if (t.category == c) t,
+    ],
+  ];
 }

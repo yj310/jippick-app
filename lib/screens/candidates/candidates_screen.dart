@@ -109,8 +109,14 @@ class CompareScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final all = ref.watch(listingsProvider).value ?? const <Listing>[];
     final listings = savedListingsOf(all, ref.watch(savedListingsProvider));
+    final pair = comparePairOf(listings, ref.watch(comparePairProvider));
     final questions = ref.watch(questionsProvider);
-    final topBar = TopBar(type: TopBarType.page, title: Ko.compareTitle, onBack: () => context.go(Routes.candidates));
+    final topBar = TopBar(
+      type: TopBarType.page,
+      title: Ko.compareTitle,
+      // 온 화면으로 돌아가요. 바로 이 화면으로 들어왔으면 방문 후보로 가요.
+      onBack: () => context.canPop() ? context.pop() : context.go(Routes.candidates),
+    );
 
     if (listings.length < 2) {
       // 비교할 두 집이 없으면 방문 후보로 돌아가요.
@@ -121,10 +127,12 @@ class CompareScreen extends ConsumerWidget {
         ),
       );
     }
-    final a = listings[0], b = listings[1];
+    final a = pair[0], b = pair[1];
 
     Widget cell(ListedValue v) => v.text != null ? CompareRow.text(context, v.text!) : statusChipFor(v.status!);
     Widget money(int won) => CompareRow.text(context, formatWon(won));
+    // 전세는 월세가 없어요. 0을 적지 않아요.
+    Widget rent(Listing l) => l.isJeonse ? CompareRow.text(context, Ko.dealJeonse) : money(l.rentWon);
     Widget count(Listing l) => CountBadge(label: Ko.count(questions.where((q) => q.listingId == l.id).length));
 
     return ScreenFrame(
@@ -138,6 +146,33 @@ class CompareScreen extends ConsumerWidget {
               padding: EdgeInsets.only(bottom: JippickSize.space16),
               child: PageHeading(title: Ko.compareHeading, description: Ko.compareDescription),
             ),
+            // 후보가 셋 이상이면 나란히 볼 두 집을 골라요.
+            if (listings.length > 2)
+              Padding(
+                padding: const EdgeInsets.only(bottom: JippickSize.space16),
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: [
+                      for (final (i, l) in listings.indexed) ...[
+                        if (i > 0) const SizedBox(width: JippickSize.space6),
+                        FilterChip(
+                          label: l.building,
+                          selected: pair.contains(l),
+                          onTap: () {
+                            final notifier = ref.read(comparePairProvider.notifier);
+                            // 지금 보이는 두 집을 먼저 기억해 두고, 새로 고른 집을 넣어요.
+                            for (final p in pair) {
+                              notifier.include(p.id);
+                            }
+                            notifier.include(l.id);
+                          },
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
             CompareHeader(
               label: Ko.compareItem,
               aPhoto: AssetImage(a.photo),
@@ -146,7 +181,7 @@ class CompareScreen extends ConsumerWidget {
               bLabel: b.building,
             ),
             CompareRow(label: Ko.deposit, a: money(a.depositWon), b: money(b.depositWon)),
-            CompareRow(label: Ko.monthlyRent, a: money(a.rentWon), b: money(b.rentWon)),
+            CompareRow(label: Ko.monthlyRent, a: rent(a), b: rent(b)),
             CompareRow(label: Ko.maintenance, a: money(a.maintenanceWon), b: money(b.maintenanceWon)),
             CompareRow(label: Ko.included, a: cell(a.included), b: cell(b.included)),
             CompareRow(label: Ko.loan, a: cell(a.loan), b: cell(b.loan)),

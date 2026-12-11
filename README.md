@@ -135,6 +135,20 @@ Figma 컴포넌트가 아닌 바탕 위젯은 둘이에요: `Pressable`(눌림 �
 
 사용자가 만든 것(담은 질문, 메모, 물어봤는지, 방문 후보)은 `UserDataStore`를 거쳐 기기에 저장돼요(`shared_preferences`). 앱을 다시 켜도 남아 있어요.
 
+### 예시 데이터 두 벌
+
+- `SampleSet.figma` — Figma 예시 화면에 적힌 값만(집 2곳, 용어 12개). 테스트와 Figma 비교는 이걸로 해요.
+- `SampleSet.demo` — 앱을 켜면 보이는 넉넉한 예시(집 16곳 · 월세 12 전세 4, 용어 21개, 처음부터 담겨 있는 방문 후보 3곳과 질문 6개). `lib/data/sample/demo_data.dart`와 `sample_terms.dart`의 `extra`에 있고, Figma에 없는 값이라 **문구는 검수 전**이에요.
+- 예시 매물 사진은 `assets/images/mock/`에 있어요. `python3 tool/generate_mock_images.py`로 만든 임시 그림(평면도 6장, Figma 실내 사진을 뒤집거나 색을 바꾼 3장)이라 실제 사진을 받으면 파일만 바꾸면 돼요.
+- 처음 값이 바뀌어서 기기 저장 키를 `jippick.userData.v2`로 올렸어요.
+
+### 화면 이동
+
+- 매물 상세와 후보 비교는 연 탭(매물 탐색 · 방문 후보) 안에 쌓여요. 뒤로 가면 온 화면으로 돌아가요.
+- 다른 탭으로 가면 그 탭에서 보던 화면이 그대로 있고, 지금 탭을 다시 누르면 첫 화면으로 가요.
+- 첫 탭이 아닌 곳에서 Android 뒤로 가기를 누르면 매물 탐색으로 가요.
+- 매물 찾기는 8곳씩 이어 불러와요(`ListingRepository.search`의 `offset` · `limit`). 홈은 6곳만 보여 주고 "매물 더 보기"로 이어져요.
+
 ## 글꼴
 
 Pretendard Regular · Medium · Bold를 `assets/fonts/`에 넣었어요 (SIL Open Font License, `assets/fonts/OFL.txt`).

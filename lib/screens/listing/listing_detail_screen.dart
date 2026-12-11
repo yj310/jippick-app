@@ -38,6 +38,7 @@ class _ListingDetailScreenState extends ConsumerState<ListingDetailScreen> {
   Widget build(BuildContext context) {
     final listing = ref.watch(listingProvider(widget.listingId));
     final questionCount = ref.watch(questionsProvider).where((q) => q.listingId == widget.listingId).length;
+    final saved = ref.watch(savedListingsProvider).contains(widget.listingId);
     final topBar = TopBar(type: TopBarType.page, title: Ko.listingDetailTitle, onBack: () => context.pop());
 
     return switch (listing) {
@@ -45,24 +46,31 @@ class _ListingDetailScreenState extends ConsumerState<ListingDetailScreen> {
         topBar: topBar,
         body: _Body(listing: value, questionCount: questionCount, heroHeight: _heroHeight),
         bottomCta: BottomCta(
-          // 질문을 담은 뒤에는 비교로 이어져요 (04).
-          primary: questionCount > 0
+          // 담아 둔 집이거나 질문을 담은 뒤에는 비교로 이어져요 (04).
+          primary: saved || questionCount > 0
               ? Button(
                   label: Ko.goCompare,
                   icon: JippickIcons.compare,
                   expand: true,
                   onTap: () {
                     ref.read(savedListingsProvider.notifier).save(value.id);
-                    context.go(ref.read(savedListingsProvider).length >= 2 ? Routes.compare : Routes.candidates);
+                    ref.read(comparePairProvider.notifier).include(value.id);
+                    // 비교는 지금 탭 안에서 열어서, 뒤로 가면 이 집으로 돌아와요.
+                    if (ref.read(savedListingsProvider).length >= 2) {
+                      context.push(Routes.compareFrom(GoRouterState.of(context).uri.path));
+                    } else {
+                      context.go(Routes.candidates);
+                    }
                   },
                 )
               : Button(
                   label: Ko.saveToCandidates,
                   icon: JippickIcons.bookmark,
                   expand: true,
+                  // 저장한 뒤에도 이 화면에 머물러요. 버튼이 "후보 비교하기"로 바뀌어요.
                   onTap: () {
                     ref.read(savedListingsProvider.notifier).save(value.id);
-                    context.go(Routes.candidates);
+                    ref.read(toastProvider.notifier).show(Ko.toastSaved, kind: ToastKind.success);
                   },
                 ),
         ),
@@ -185,7 +193,8 @@ class _Body extends ConsumerWidget {
                 CostSummary(
                   items: [
                     (Ko.deposit, formatWon(listing.depositWon)),
-                    (Ko.monthlyRent, formatWon(listing.rentWon)),
+                    // 전세는 월세가 없어요. 0을 적지 않고 칸을 빼요.
+                    if (!listing.isJeonse) (Ko.monthlyRent, formatWon(listing.rentWon)),
                     (Ko.maintenance, formatWon(listing.maintenanceWon)),
                   ],
                 ),
